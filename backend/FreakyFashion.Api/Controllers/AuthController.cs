@@ -15,7 +15,7 @@ public class AuthController(AppDbContext db, TokenService tokenService) : Contro
 {
     private static readonly PasswordHasher<User> PasswordHasher = new();
 
-    /// <summary>Logs in and returns a JWT to send as "Authorization: Bearer &lt;token&gt;".</summary>
+    /// <summary>Logs in and returns a JWT. Send it in the Authorization header as "Bearer" followed by the token.</summary>
     [HttpPost("login")]
     [Consumes("application/json")]
     [ProducesResponseType<TokenResponseDto>(StatusCodes.Status200OK)]
