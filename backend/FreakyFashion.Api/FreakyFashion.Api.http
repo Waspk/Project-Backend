@@ -1,0 +1,92 @@
+# Run these requests from Visual Studio / VS Code (REST Client) / Rider.
+# 1. Run "Login" first and copy access_token into @token below.
+
+@host = http://localhost:5186
+@token = paste-access-token-here
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "admin", "password": "FreakyAdmin123!" }
+
+### Products (page 1, 10 per page)
+GET {{host}}/api/products?page=1&pageSize=10
+
+### Product by id
+GET {{host}}/api/products/1
+
+### Product by slug
+GET {{host}}/api/products?slug=svart-t-shirt
+
+### Create product
+POST {{host}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Gul T-shirt", "description": "Lorem ipsum dolor", "price": 199, "image": "/images/gul-t-shirt.svg", "categories": [1] }
+
+### Update product (JSON Patch)
+PATCH {{host}}/api/products/1
+Authorization: Bearer {{token}}
+Content-Type: application/json-patch+json
+
+[ { "op": "replace", "path": "/description", "value": "Lorem ipsum dolor" } ]
+
+### Delete product
+DELETE {{host}}/api/products/13
+Authorization: Bearer {{token}}
+
+### Categories (with products)
+GET {{host}}/api/categories
+
+### Category by id
+GET {{host}}/api/categories/1
+
+### Category by slug
+GET {{host}}/api/categories?slug=t-shirts
+
+### Create category
+POST {{host}}/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Skor", "image": "/images/skor.svg" }
+
+### Update category (JSON Patch)
+PATCH {{host}}/api/categories/1
+Authorization: Bearer {{token}}
+Content-Type: application/json-patch+json
+
+[ { "op": "replace", "path": "/name", "value": "T-shirts" } ]
+
+### Remove product from category
+DELETE {{host}}/api/categories/1/products/1
+Authorization: Bearer {{token}}
+
+### Delete category
+DELETE {{host}}/api/categories/6
+Authorization: Bearer {{token}}
+
+### Create cart  (copy "id" into @cartId)
+POST {{host}}/api/carts
+
+@cartId = paste-cart-id-here
+
+### Get cart
+GET {{host}}/api/carts/{{cartId}}
+
+### Add to cart
+POST {{host}}/api/carts/{{cartId}}/items
+Content-Type: application/json
+
+{ "productId": 1, "quantity": 2 }
+
+### Change quantity
+PUT {{host}}/api/carts/{{cartId}}/items/1
+Content-Type: application/json
+
+{ "quantity": 3 }
+
+### Remove from cart
+DELETE {{host}}/api/carts/{{cartId}}/items/1

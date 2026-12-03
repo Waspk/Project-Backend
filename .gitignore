@@ -1,0 +1,12 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
